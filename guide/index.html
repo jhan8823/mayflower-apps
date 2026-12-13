@@ -1,0 +1,104 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>MayFlower 사용 가이드</title><link rel="icon" href="../icon-192.png"><meta name="theme-color" content="#0B2A45">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:#0B2A45;background:#F4F9FD;-webkit-font-smoothing:antialiased;line-height:1.7}
+.hero{color:#fff;background:radial-gradient(900px 420px at 80% -20%,#2B8FD6 0,rgba(43,143,214,0) 60%),linear-gradient(165deg,#0A2038,#0F3D6B 60%,#0F75BC);padding:26px 0 64px}
+.wrap{width:min(1080px,90vw);margin:0 auto}
+.top{display:flex;align-items:center;gap:12px;font-weight:700}.top img{width:44px;height:44px;border-radius:12px;background:#fff;padding:4px}.top a{color:#fff;text-decoration:none;opacity:.9}
+.top .r{margin-left:auto;font-size:14px;padding:9px 16px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25)}
+.k{font-size:12px;letter-spacing:.22em;font-weight:700;color:#FF9A73;margin-top:48px}
+h1{font-size:clamp(30px,4.4vw,46px);letter-spacing:-.03em;line-height:1.15;margin:10px 0 12px;font-weight:800}
+.lead{color:#CFE6F6;font-size:17px;margin:0;max-width:36em}
+.body{display:grid;grid-template-columns:220px 1fr;gap:44px;padding:44px 0 80px}
+nav{position:sticky;top:24px;align-self:start;display:flex;flex-direction:column;gap:4px}
+nav a{text-decoration:none;color:#5B7187;font-weight:600;font-size:15px;padding:9px 14px;border-radius:12px}nav a:hover{background:#E4F1FA;color:#0F75BC}
+nav a b{color:#F1592A;margin-right:8px;font-size:12px;letter-spacing:.08em}
+section{background:#fff;border-radius:24px;padding:34px 36px;box-shadow:0 10px 30px rgba(11,42,69,.07);margin-bottom:22px}
+.sk{font-size:12px;letter-spacing:.2em;font-weight:700;color:#F1592A}
+h2{font-size:26px;letter-spacing:-.02em;margin:6px 0 18px}
+ol.s{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.s>li{counter-increment:s;position:relative;padding:16px 0 16px 62px;border-top:1px solid #E8F0F6}ol.s>li:first-child{border-top:0}
+ol.s>li:before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:14px;font-size:26px;font-weight:800;letter-spacing:-.04em;background:linear-gradient(135deg,#29A8E0,#0F75BC);-webkit-background-clip:text;background-clip:text;color:transparent}
+ol.s h3{margin:0 0 4px;font-size:17.5px}ol.s p{margin:0;color:#4A6076;font-size:15.5px}
+b,strong{color:#0B2A45}section a{color:#0F75BC;font-weight:700}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:8px;background:#EAF6FD;color:#0F75BC;margin:0 2px}
+.note{margin-top:16px;padding:14px 18px;border-radius:14px;background:#FFF4EF;color:#8A3A1C;font-size:15px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.c{border-radius:16px;background:#F4F9FD;padding:18px 20px}.c h3{margin:0 0 4px;font-size:16.5px}.c p{margin:0;color:#4A6076;font-size:15px}
+.rule{display:flex;gap:16px;padding:14px 0;border-top:1px solid #E8F0F6}.rule:first-of-type{border-top:0}
+.rule i{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;color:#fff;background:#0F75BC}
+.rule p{margin:0;font-size:15.5px;color:#4A6076}.rule p>b:first-child{display:block;font-size:16.5px}
+details{border-top:1px solid #E8F0F6;padding:14px 0}details:first-of-type{border-top:0}
+summary{cursor:pointer;font-weight:700;font-size:16.5px;list-style:none;display:flex;align-items:center;gap:10px}summary::-webkit-details-marker{display:none}
+summary:before{content:"+";flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:#EAF6FD;color:#0F75BC;font-weight:800}details[open] summary:before{content:"–"}
+details p{margin:10px 0 0 36px;color:#4A6076;font-size:15.5px}
+footer{color:#7B8FA3;font-size:13.5px;padding-bottom:50px}
+@media(max-width:820px){.body{grid-template-columns:1fr}nav{position:static;flex-direction:row;flex-wrap:wrap}.grid{grid-template-columns:1fr}section{padding:26px 22px}}
+@media print{.hero{color:#000;background:none;padding:0}nav,.top .r{display:none}.body{display:block;padding:10px 0}section{box-shadow:none;padding:12px 0;break-inside:avoid}.lead{color:#333}}
+</style></head><body>
+<header class="hero"><div class="wrap">
+<div class="top"><img src="../icon-192.png" alt=""><a href="../">MayFlower English</a><a class="r" href="../">← 앱 첫 화면</a></div>
+<div class="k">TEACHER GUIDE</div><h1>처음 설치부터 매일 쓰는 법까지</h1>
+<p class="lead">10분이면 설정이 끝납니다. 한 번 해 두면 다음부터는 아이콘만 누르면 됩니다.</p>
+</div></header>
+<div class="wrap body">
+<nav><a href="#ready"><b>01</b>준비물</a><a href="#install"><b>02</b>설치</a><a href="#setup"><b>03</b>처음 설정</a><a href="#daily"><b>04</b>매일 쓰는 순서</a><a href="#rules"><b>05</b>꼭 지킬 것</a><a href="#help"><b>06</b>문제가 생기면</a></nav>
+<div>
+<section id="ready"><div class="sk">01 · READY</div><h2>준비물</h2>
+<div class="grid">
+<div class="c"><h3>Chrome 또는 Edge</h3><p>폴더에 직접 저장하는 기능은 이 두 브라우저에서만 됩니다. Safari와 휴대폰은 안 됩니다.</p></div>
+<div class="c"><h3>OneDrive</h3><p>컴퓨터에 OneDrive가 설치되어 있고 로그인되어 있어야 합니다.</p></div>
+<div class="c"><h3>MayFlower 성적관리 폴더</h3><p>학원에서 공유한 폴더가 내 OneDrive에 보여야 합니다. 안 보이면 공유를 요청해 주세요.</p></div>
+<div class="c"><h3>내 이름</h3><p>플래너에 쓸 선생님 이름을 정해 둡니다. 예: Mr. Han. 한 번 정하면 계속 같은 이름을 씁니다.</p></div>
+</div></section>
+
+<section id="install"><div class="sk">02 · INSTALL</div><h2>앱으로 설치하기</h2>
+<ol class="s">
+<li><h3>첫 화면에서 앱 열기</h3><p>Chrome에서 <a href="../">앱 첫 화면</a>을 열고 <b>Lesson Planner</b>를 누릅니다.</p></li>
+<li><h3>설치 아이콘 누르기</h3><p>주소창 오른쪽 끝의 <span class="tag">설치</span> 아이콘(모니터에 화살표 모양)을 누르고 <b>설치</b>를 고릅니다. 아이콘이 안 보이면 오른쪽 위 ⋮ 메뉴의 <b>전송, 저장, 공유 › 페이지를 앱으로 설치</b>를 누릅니다.</p></li>
+<li><h3>아이콘 고정</h3><p>바탕화면이나 작업 표시줄(Mac은 Dock)에 생긴 배 모양 아이콘을 고정해 둡니다. 다음부터는 이 아이콘으로만 엽니다.</p></li>
+</ol>
+<div class="note">성적관리(대시보드)를 쓰는 분은 같은 방법으로 한 번 더 설치합니다. 아이콘이 남색 그래프 모양입니다.</div></section>
+
+<section id="setup"><div class="sk">03 · FIRST SETUP</div><h2>처음 한 번만 하는 설정</h2>
+<ol class="s">
+<li><h3>폴더 연결</h3><p>시작 화면에서 폴더 선택을 누르고 OneDrive 안의 <b>MayFlower 성적관리</b> 폴더를 고릅니다. 폴더 안으로 들어가지 말고 폴더 자체를 고릅니다.</p></li>
+<li><h3>권한 허용</h3><p>"파일을 수정하도록 허용할까요?"라고 물으면 허용합니다. 선택지에 <b>방문할 때마다 허용</b>이 있으면 그것을 고릅니다. 다음부터 묻지 않습니다.</p></li>
+<li><h3>내 이름 고르기</h3><p>이름 목록에 내 이름이 있으면 고르고, 없으면 새로 적고 시작을 누릅니다. 띄어쓰기와 점까지 항상 똑같이 씁니다.</p></li>
+<li><h3>반 만들기</h3><p><span class="tag">Classes</span>에서 반을 추가합니다. 학원 명단에 있는 반을 고르면 학생이 자동으로 들어옵니다. 요일과 시간을 정합니다.</p></li>
+<li><h3>교재 고르기</h3><p>반마다 지금 쓰는 교재를 고릅니다. 워크북 레슨플랜이 있는 책은 Lesson plan이 자동으로 채워집니다.</p></li>
+<li><h3>Homework Sheet 연결</h3><p>숙제는 학원의 Homework Sheet 파일에서 불러옵니다. 처음 불러올 때 그 파일을 한 번 골라 줍니다.</p></li>
+<li><h3>학생 사진 (선택)</h3><p><span class="tag">Settings</span>에서 사진 폴더를 한 번 고르면 학생 사진이 보입니다.</p></li>
+</ol></section>
+
+<section id="daily"><div class="sk">04 · EVERY DAY</div><h2>매일 쓰는 순서</h2>
+<ol class="s">
+<li><h3>Today에서 반 고르기</h3><p>위쪽 물결 위의 점이 오늘 수업입니다. 지금 수업할 반을 누릅니다.</p></li>
+<li><h3>출석과 숙제</h3><p>모두 왔으면 <b>전원 출석으로 기록</b>을 누르고, 지각이나 결석만 바꿉니다. 숙제는 학생마다 다 함, 일부, 안 함 중에 고릅니다.</p></li>
+<li><h3>Lesson plan</h3><p>Aim, Do Now, 수업 순서를 적습니다. 워크북 교재는 차시가 이미 채워져 있으니 고칠 곳만 고칩니다.</p></li>
+<li><h3>Quiz와 Book Test</h3><p>시험을 본 날은 <b>+ Quiz</b> 또는 <b>+ Book Test</b>를 눌러 점수를 넣습니다. Book Test는 영역별 점수를 넣으면 합계가 자동으로 나옵니다.</p></li>
+<li><h3>인쇄</h3><p><span class="tag">Print</span>에서 결석생의 Absentee Note와 출석부를 뽑습니다. 미리 세운 계획은 <span class="tag">Week</span>에서 인쇄합니다.</p></li>
+</ol>
+<div class="note">저장 버튼은 없습니다. 적는 대로 몇 초 뒤 폴더에 자동으로 저장됩니다.</div></section>
+
+<section id="rules"><div class="sk">05 · RULES</div><h2>꼭 지킬 다섯 가지</h2>
+<div class="rule"><i>1</i><p><b>한 번에 한 곳에서만 엽니다</b>집과 학원에서 동시에 열어 두지 않습니다. 다른 곳에서 열리면 "다른 곳에서 열렸어요"라고 알려 주고, <b>여기서 계속 쓰기</b>를 누르면 이어서 쓸 수 있습니다.</p></div>
+<div class="rule"><i>2</i><p><b>설치한 아이콘으로만 엽니다</b>폴더 안에 있던 예전 html 파일은 더 이상 열지 않습니다.</p></div>
+<div class="rule"><i>3</i><p><b>폴더 안의 파일을 직접 만지지 않습니다</b>이름을 바꾸거나 옮기거나 지우면 기록이 끊깁니다. 엑셀 마스터 파일도 직접 고치지 않습니다.</p></div>
+<div class="rule"><i>4</i><p><b>컴퓨터를 끄기 전에 OneDrive 동기화를 확인합니다</b>OneDrive 아이콘에 동기화 완료 표시가 보인 뒤에 끕니다.</p></div>
+<div class="rule"><i>5</i><p><b>내 이름은 항상 같은 것으로</b>다른 이름으로 시작하면 새 기록 파일이 생깁니다.</p></div>
+</section>
+
+<section id="help"><div class="sk">06 · HELP</div><h2>문제가 생기면</h2>
+<details><summary>설치 아이콘이 안 보여요</summary><p>Chrome이나 Edge인지 확인합니다. 이미 설치되어 있으면 아이콘 대신 "앱에서 열기"가 보입니다.</p></details>
+<details><summary>열 때마다 폴더 권한을 다시 물어요</summary><p>권한 창에서 <b>방문할 때마다 허용</b>을 고릅니다. 선택지가 없으면 허용을 누르고 그대로 쓰면 됩니다. 기록에는 영향이 없습니다.</p></details>
+<details><summary>폴더 목록에 MayFlower 성적관리가 없어요</summary><p>OneDrive에 로그인되어 있는지, 공유받은 폴더를 "내 파일에 바로 가기 추가"했는지 확인합니다.</p></details>
+<details><summary>"다른 곳에서 열렸어요"가 떠요</summary><p>다른 컴퓨터나 다른 창에서 같은 이름으로 열려 있다는 뜻입니다. 지금 이 컴퓨터에서 쓸 것이면 <b>여기서 계속 쓰기</b>를 누릅니다.</p></details>
+<details><summary>새 학생이 반에 안 보여요</summary><p>대시보드의 학생 명단에 먼저 등록되어야 합니다. 등록된 뒤 <span class="tag">Classes</span>에서 그 반의 명단을 다시 읽습니다.</p></details>
+<details><summary>기록을 잘못 넣었어요</summary><p>그 수업을 열어 고치면 됩니다. 수업 전체를 없애려면 <b>기록 지우기</b>를 누릅니다. 예전 날짜로 되돌리는 기능은 <span class="tag">Settings</span>에 있습니다.</p></details>
+<details><summary>인터넷이 끊겼어요</summary><p>한 번 열어 본 앱은 인터넷 없이도 열립니다. 기록은 컴퓨터의 OneDrive 폴더에 저장되고, 연결되면 자동으로 올라갑니다.</p></details>
+</section>
+<footer>MayFlower English · Always Be Connecting Dots</footer>
+</div></div></body></html>
