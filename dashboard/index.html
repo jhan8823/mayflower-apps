@@ -3998,7 +3998,7 @@ function rmPlan(cls){
   // 끝 수준: 「졸업 경로」면 학년 목표(설정 「MF 레벨 학년 기준」)까지 꼭 올라가요 · 「지금 수준」이면 한 해 +250L까지만
   const mode=(S.rm&&S.rm.mode)==='chal'?'chal':'exp', nov=(LV_FW[nx]||[])[0]==='nov';
   const end0=now==null?null:mode==='chal'?now+Math.min(250, Math.max(expG+40, acHi)):now+expG;
-  // 졸업 목표(설정 「졸업 목표 읽기 수준」)를 넘겨서 잡지 않아요. 이미 그 근처거나 넘은 반만 조금씩(+80L) 더 올려요
+  // 졸업 목표(설정 「졸업 목표 Lexile」)를 넘겨서 잡지 않아요. 이미 그 근처거나 넘은 반만 조금씩(+80L) 더 올려요
   const gradL=btGoalL(), end=end0==null?null:Math.round(Math.min(end0, Math.max(gradL, now+80))/5)*5, capped=end0!=null&&end<end0-4;
   const lo=now!=null?now-60:null, hi=end!=null?end+60:null, climb=now!=null&&end!=null?end-now:null, short=now!=null&&goal!=null?Math.max(0,goal-end):0;
   // 내년 레벨이 쓰는 트랙과 권수
@@ -7014,7 +7014,7 @@ const BT_K = 5;
 // ---- v24: 시험 난이도 보정 · 수준은 Book Test+Achievement · 오르는 폭은 Achievement ----
 const btSY = r => { const m=String(r['시험 날짜']||'').match(/^(\d{4})-(\d{2})/); if(!m) return r.y; return +m[2]>=3 ? +m[1] : +m[1]-1; };  // 학기(3월 시작)
 const btTK = r => r['책']+'|'+(r['만점']||'');
-const btGoalL = () => +(S.d.set['졸업 목표 Lexile']||S.d.set['졸업 목표 읽기 수준']||700);   // v127: 따로 적지 않으면 「졸업 목표 읽기 수준」과 같은 값
+const btGoalL = () => +(S.d.set['졸업 목표 Lexile']||800);
 function btLvFrom(L){ const T=L.filter(r=>r.lex!=null&&r.adj!=null); if(!T.length) return null;
   let sw=0, s=0; T.forEach(r=>{ const w=BT_W(r); s+=(r.lex+Math.max(-150,Math.min(150,(r.adj-80)*BT_K)))*w; sw+=w; });
   return {L:Math.round(s/sw/10)*10, n:T.length}; }
@@ -7830,7 +7830,7 @@ function dlBind(y, G){
 // ================= 설정 =================
 function settings(){
   const d=S.d;
-  if(!d['설정'].some(x=>x['항목']==='졸업 목표 Lexile')) d['설정'].push({'항목':'졸업 목표 Lexile','값':'','설명':'비워 두면 「졸업 목표 읽기 수준」과 같은 값을 써요 (Book Test·졸업까지 예상에 씀)','비고':''});
+  if(!d['설정'].some(x=>x['항목']==='졸업 목표 Lexile')) d['설정'].push({'항목':'졸업 목표 Lexile','값':800,'설명':'졸업 때 닿기를 바라는 읽기 수준 (Book Test·졸업까지 예상·로드맵 상한에 씀)','비고':''});
   if(!d['설정'].some(x=>x['항목']==='육각형 기준 %')) d['설정'].push({'항목':'육각형 기준 %','값':85,'설명':'MayFlower 육각형: 시험·Book Test가 이 %면 축이 꽉 차요','비고':''});
   if(!d['설정'].some(x=>x['항목']==='육각형 바닥 %')) d['설정'].push({'항목':'육각형 바닥 %','값':50,'설명':'MayFlower 육각형: 이 % 아래면 축이 0이에요','비고':''});
   if(!d['설정'].some(x=>x['항목']==='육각형 도전 %')) d['설정'].push({'항목':'육각형 도전 %','값':97,'설명':'MayFlower 육각형: 이 %면 바깥 「도전 기준」(120)까지 닿아요','비고':''});
