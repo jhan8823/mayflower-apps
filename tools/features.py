@@ -8,7 +8,7 @@ body{margin:0;font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple 
 .wrap{width:min(1180px,92vw);margin:0 auto}
 .top{display:flex;align-items:center;gap:12px;font-weight:700}.top img{width:44px;height:44px;border-radius:12px;background:#fff;padding:4px}.top a{color:#fff;text-decoration:none;opacity:.9}
 .top .r{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}.top .r a{font-size:14px;padding:9px 16px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25)}
-.hh{display:flex;align-items:center;gap:24px;margin-top:36px}.hh img{width:92px;height:92px;border-radius:22px;box-shadow:0 18px 40px rgba(4,20,40,.45)}
+.hh{display:flex;align-items:center;gap:24px;margin-top:36px}.hh img{width:92px;height:92px;border-radius:22px;background:#fff;box-shadow:0 18px 40px rgba(4,20,40,.45)}
 .k{font-size:12px;letter-spacing:.22em;font-weight:700;color:#FF9A73}
 h1{font-size:clamp(30px,4.4vw,46px);letter-spacing:-.03em;line-height:1.15;margin:4px 0 8px;font-weight:800}
 .lead{color:#CFE6F6;font-size:16.5px;margin:0;max-width:44em}
@@ -23,7 +23,7 @@ main section{padding:0 0 54px;margin:0 0 54px;border-bottom:1px solid #DCE8F1}ma
 h2{font-size:30px;letter-spacing:-.025em;margin:2px 0 10px;line-height:1.3}
 h3{font-size:19.5px;margin:34px 0 8px;letter-spacing:-.01em;padding-left:12px;position:relative}h3:before{content:"";position:absolute;left:0;top:.35em;bottom:.35em;width:4px;border-radius:2px;background:#29A8E0}
 p{margin:0 0 12px;color:#33495E;font-size:16px}.intro{font-size:17px;color:#4A6076}
-b{color:#0B2A45}.tag{display:inline-block;font-size:13.5px;font-weight:700;padding:1px 9px;border-radius:8px;background:#EAF6FD;color:#0F75BC;white-space:nowrap;line-height:1.7}
+b{color:#0B2A45}main a{color:#0F75BC;font-weight:600}.tag{display:inline-block;font-size:13.5px;font-weight:700;padding:1px 9px;border-radius:8px;background:#EAF6FD;color:#0F75BC;white-space:nowrap;line-height:1.7}
 ol.st{list-style:none;counter-reset:s;margin:10px 0 16px;padding:0}ol.st>li{counter-increment:s;position:relative;padding:9px 0 9px 44px;font-size:16px;color:#33495E;border-bottom:1px dashed #DCE8F1}ol.st>li:last-child{border:0}
 ol.st>li:before{content:counter(s);position:absolute;left:0;top:9px;width:28px;height:28px;border-radius:50%;background:#0F75BC;color:#fff;font-weight:800;font-size:14px;display:grid;place-items:center}
 ul.bl{margin:6px 0 14px;padding:0 0 0 20px;color:#33495E}ul.bl li{padding:3px 0;font-size:15.5px}
@@ -58,17 +58,20 @@ def W(s): return f'<div class="warn">{s}</div>'
 def IMG(shot, cap): return f'<figure><a class="sh" href="../../shots/{shot}.jpg" target="_blank" rel="noopener"><i><s></s><s></s><s></s></i><img loading="lazy" src="../../shots/{shot}.jpg" alt="{cap}"></a><figcaption>{cap}</figcaption></figure>'
 def FAQ(*qa): return '<dl class="faq">' + ''.join(f'<dt>{q}</dt><dd>{a}</dd>' for q, a in qa) + '</dl>'
 
-def page(slug, name, kicker, lead, app, other, chapters):
+def page(slug, name, kicker, lead, app, other, chapters, title=None, btn=None, icon=None):
+    title = title or f'{name} 메뉴얼'
+    btn = btn or (f'../../{app}/', f'{name} 열기 →')
+    icon = icon or f'../../{app}/icon-512.png'
     toc = ''.join(f'<a href="#c{i+1}"><b>{i+1}</b><span>{c[0]}</span></a>' for i, c in enumerate(chapters))
     secs = ''.join(f'<section id="c{i+1}"><div class="cn">CHAPTER {i+1}</div><h2>{c[0]}</h2><p class="intro">{c[1]}</p>{"".join(c[2])}</section>' for i, c in enumerate(chapters))
     html = f'''<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
-<title>{name} 메뉴얼</title><link rel="icon" href="../../{app}/icon-192.png"><meta name="theme-color" content="#0B2A45">
+<title>{title}</title><link rel="icon" href="../../{app}/icon-192.png"><meta name="theme-color" content="#0B2A45">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>{CSS}</style></head><body>
 <header class="hero"><div class="wrap">
-<div class="top"><img src="../../icon-192.png" alt=""><a href="../../">MayFlower English</a><span class="r"><a href="../">설치 가이드</a><a href="../{other[0]}/">{other[1]} 메뉴얼</a><a href="../../">← 첫 화면</a></span></div>
-<div class="hh"><img src="../../{app}/icon-512.png" alt=""><div><div class="k">{kicker}</div><h1>{name} 메뉴얼</h1><p class="lead">{lead}</p></div></div>
-<a class="btn" href="../../{app}/">{name} 열기 →</a>
+<div class="top"><img src="../../icon-192.png" alt=""><a href="../../">MayFlower English</a><span class="r"><a href="../">설치 가이드</a>{"".join(f'<a href="../{o[0]}/">{o[1]}</a>' for o in other)}<a href="../../">← 첫 화면</a></span></div>
+<div class="hh"><img src="{icon}" alt=""><div><div class="k">{kicker}</div><h1>{title}</h1><p class="lead">{lead}</p></div></div>
+<a class="btn" href="{btn[0]}">{btn[1]}</a>
 </div></header>
 <div class="wrap lay"><nav class="toc"><div class="t">목차</div>{toc}</nav>
 <main>{secs}
@@ -438,5 +441,76 @@ COM = [
      ('잘못 저장했습니다.', '엑셀 「변경기록」 탭에서 무엇이 바뀌었는지 볼 수 있습니다. 점수는 다시 입력해 저장하면 됩니다. 크게 잘못됐다면 더 고치지 말고 원장님께 알려 주세요.')),
 ]),
 ]
-page('logbook', 'Logbook', '항해일지 · 레슨 플래너', '화면마다 무엇을 누르고 어떤 순서로 쓰는지 정리한 사용 설명서입니다. 처음이라면 1장부터, 익숙하다면 목차에서 필요한 장만 보세요.', 'planner', ('compass', 'Compass'), LOG)
-page('compass', 'Compass', '나침반 · 성적 대시보드', '점수 입력부터 리포트 인쇄, 학기 말 반 편성까지 화면별로 정리한 사용 설명서입니다. 목차에서 필요한 장을 고르세요.', 'dashboard', ('logbook', 'Logbook'), COM)
+page('logbook', 'Logbook', '항해일지 · 레슨 플래너', '화면마다 무엇을 누르고 어떤 순서로 쓰는지 정리한 사용 설명서입니다. 처음이라면 1장부터, 익숙하다면 목차에서 필요한 장만 보세요.', 'planner', [('compass', 'Compass 메뉴얼'), ('onedrive', 'OneDrive 설정')], LOG)
+page('compass', 'Compass', '나침반 · 성적 대시보드', '점수 입력부터 리포트 인쇄, 학기 말 반 편성까지 화면별로 정리한 사용 설명서입니다. 목차에서 필요한 장을 고르세요.', 'dashboard', [('logbook', 'Logbook 메뉴얼'), ('onedrive', 'OneDrive 설정')], COM)
+
+# ───────────────────────── OneDrive ─────────────────────────
+A = lambda u, t: f'<a href="{u}" target="_blank" rel="noopener">{t}</a>'
+MS = 'https://support.microsoft.com/ko-kr/onedrive/'
+ONE = [
+('한눈에 보기', 'Logbook과 Compass의 기록은 모두 OneDrive의 「MayFlower 성적관리」 폴더 하나에 들어 있습니다. 이 폴더가 선생님 컴퓨터에 제대로 연결되어 있어야 앱이 움직입니다. 설정은 10분이면 끝나지만, 켜면 안 되는 것이 몇 가지 있습니다.', [
+ TB(('꼭 할 것', '① 원장님이 공유한 폴더를 내 OneDrive에 <b>바로 가기로 추가</b> ② 컴퓨터의 OneDrive에 로그인 ③ 폴더를 <b>항상 이 장치에 유지</b>로 설정'),
+    ('하면 안 되는 것', '① <b>바탕 화면·문서·사진 백업</b> 켜기 ② 「모든 사용자」 링크로 공유하기 ③ 폴더를 옮기거나 이름을 바꾸거나 지우기 ④ 공용 컴퓨터에 내 계정을 로그인한 채 두기')),
+ N('메뉴 이름과 위치는 OneDrive 버전에 따라 조금 다를 수 있습니다. 각 장 끝에 Microsoft 공식 안내를 연결해 두었으니 화면이 다르면 그쪽을 보세요.'),
+]),
+('원장님: 폴더 공유하기', '폴더를 가진 사람(원장님)이 선생님마다 한 번씩 하는 일입니다.', [
+ ST('브라우저에서 OneDrive(onedrive.com)에 로그인합니다.',
+    '<b>MayFlower 성적관리</b> 폴더 하나만 고르고 위쪽의 <b>공유</b>를 누릅니다.',
+    '선생님의 Microsoft 계정 이메일을 적습니다.',
+    '권한을 <b>편집 가능</b>으로 고릅니다. 「보기 가능」이면 앱이 저장하지 못합니다.',
+    '<b>공유</b>를 누릅니다.'),
+ W('<b>공유하는 것은 이 폴더 하나뿐입니다.</b> 바탕 화면, 문서, 또는 이 폴더를 담고 있는 위 폴더를 공유하면 그 안의 모든 파일이 선생님들 컴퓨터로 내려갑니다. 공유를 누르기 전에 고른 폴더 이름을 한 번 더 확인하세요.'),
+ W('링크 범위는 <b>추가된 사용자만</b>(이름을 넣은 사람만)으로 둡니다. 「모든 사용자」 링크는 로그인 없이 누구나 열 수 있고 전달받은 사람도 열 수 있습니다. 학생 정보가 든 폴더에는 쓰지 마세요.'),
+ P('선생님이 그만두면 같은 <b>공유</b> 창의 액세스 목록에서 이름 옆의 X로 빼면 됩니다.'),
+ P('공식 안내: ' + A(MS + 'share-files-and-folders-in-microsoft-onedrive', 'OneDrive 파일 및 폴더 공유')),
+]),
+('선생님: 공유 폴더를 내 OneDrive에 추가', '공유를 받았다고 폴더가 컴퓨터에 바로 나타나지는 않습니다. 내 OneDrive에 바로 가기를 추가해야 컴퓨터로 내려옵니다.', [
+ ST('브라우저에서 내 계정으로 OneDrive(onedrive.com)에 로그인합니다.',
+    '왼쪽에서 <b>공유됨</b>을 누릅니다.',
+    '<b>MayFlower 성적관리</b> 폴더를 고르고 위쪽의 <b>내 파일에 바로 가기 추가</b>를 누릅니다. 폴더를 마우스 오른쪽 버튼으로 눌러도 같은 메뉴가 나옵니다.',
+    '잠시 뒤 컴퓨터의 OneDrive 폴더 안에 MayFlower 성적관리가 나타납니다.'),
+ W('<b>다운로드</b>를 누르면 안 됩니다. 그러면 폴더가 복사본으로 내려와서 다른 선생님의 기록이 보이지 않고 내 기록도 올라가지 않습니다.'),
+ N('이 폴더는 원장님의 저장 공간을 쓰기 때문에 내 OneDrive 용량은 줄지 않습니다.'),
+ P('공식 안내: ' + A(MS + 'add-shortcuts-to-shared-folders-in-onedrive', 'OneDrive에서 공유 폴더에 바로 가기 추가')),
+]),
+('컴퓨터에 OneDrive 연결하기', '브라우저에서 추가한 폴더를 컴퓨터의 파일로 내려받는 단계입니다.', [
+ H('로그인'),
+ ST('Windows에는 OneDrive가 이미 들어 있습니다. 시작 메뉴에서 OneDrive를 찾아 엽니다. Mac은 OneDrive 앱을 설치한 뒤 엽니다.',
+    '3장에서 쓴 <b>같은 계정</b>으로 로그인합니다.',
+    '설정 중에 「폴더 백업」(바탕 화면, 문서, 사진)을 켜라는 화면이 나오면 <b>모두 끄고</b> 넘어갑니다. 이유는 5장에 있습니다.',
+    '파일 탐색기(Mac은 Finder) 왼쪽의 OneDrive를 누르면 MayFlower 성적관리 폴더가 보입니다.'),
+ H('폴더를 항상 이 장치에 유지'),
+ P('OneDrive는 공간을 아끼려고 파일을 구름에만 두었다가 열 때 내려받기도 합니다. 앱이 쓰는 폴더는 항상 컴퓨터에 있어야 안전합니다.'),
+ ST('MayFlower 성적관리 폴더를 마우스 오른쪽 버튼으로 누릅니다.', '<b>항상 이 장치에 유지</b>를 고릅니다.', '폴더 옆 표시가 초록색 원 안의 흰 체크로 바뀌면 끝입니다.'),
+ TB(('파란 구름', '온라인에만 있는 파일. 열 때 내려받습니다.'), ('초록 테두리 체크', '이 컴퓨터에 내려받은 파일'), ('초록 원 안 흰 체크', '항상 이 컴퓨터에 두는 파일. 이 폴더는 이 상태여야 합니다.'), ('돌아가는 화살표', '지금 동기화 중')),
+ P('공식 안내: ' + A(MS + 'sync-your-computer-s-files-and-folders-with-onedrive', '컴퓨터의 파일 및 폴더를 OneDrive와 동기화') + ', ' + A(MS + 'save-disk-space-with-onedrive-files-on-demand-for-windows', '요청 기반 파일(Windows)') + ', ' + A(MS + 'save-disk-space-with-onedrive-files-on-demand-for-mac', '요청 기반 파일(Mac)')),
+]),
+('켜면 안 되는 것', '사고는 대부분 여기서 납니다. 한 번씩 꼭 확인해 주세요.', [
+ H('바탕 화면·문서·사진 백업'),
+ P('OneDrive는 설치할 때와 그 뒤에도 가끔 「폴더를 백업하세요」라고 권합니다. 이것을 켜면 컴퓨터의 바탕 화면, 문서, 사진 폴더가 통째로 OneDrive로 올라가고, 같은 계정으로 로그인한 다른 컴퓨터의 바탕 화면에도 그대로 나타납니다. 학원 컴퓨터와 집 컴퓨터의 바탕 화면이 섞이고, 개인 파일이 학원 컴퓨터에 보이게 됩니다.'),
+ ST('작업 표시줄(Mac은 메뉴 막대)의 OneDrive 구름 아이콘을 누릅니다.', '톱니바퀴(도움말 및 설정)에서 <b>설정</b>을 엽니다.', '<b>동기화 및 백업</b> 탭에서 <b>백업 관리</b>를 누릅니다.', '바탕 화면, 문서, 사진이 모두 꺼져 있는지 확인합니다.'),
+ W('이미 켜져 있던 것을 끌 때는 파일을 어디에 둘지 묻습니다. 「OneDrive에만」을 고르면 컴퓨터에서 사라지고, 「내 PC에만」을 고르면 OneDrive에서 사라집니다. 바탕 화면에 중요한 파일이 있다면 끄기 전에 원장님께 먼저 알려 주세요.'),
+ P('공식 안내: ' + A('https://support.microsoft.com/office/d61a7930-a6fb-4b95-b28a-6552e77c3057', 'OneDrive로 폴더 백업')),
+ H('그 밖에 하면 안 되는 것'),
+ TB(('폴더 옮기기, 이름 바꾸기', 'MayFlower 성적관리 폴더와 그 안의 폴더, 파일은 자리와 이름을 그대로 둡니다. 옮기면 공유가 풀리거나 앱이 파일을 찾지 못합니다.'),
+    ('폴더 지우기', '공유 폴더를 지우면 <b>모든 선생님의 OneDrive에서 함께 지워집니다.</b> 내 컴퓨터에서만 빼고 싶으면 onedrive.com에서 「내 파일에서 바로 가기 제거」를 씁니다.'),
+    ('안의 파일 지우기', '파일을 지우면 원장님의 휴지통으로 가고 원장님만 되살릴 수 있습니다.'),
+    ('내 폴더를 넣거나 공유하기', '이 폴더 안에 개인 파일을 넣지 않습니다. 넣는 순간 모든 선생님에게 보입니다. 내 바탕 화면이나 문서 폴더를 다른 사람과 공유하지도 않습니다.'),
+    ('공용 컴퓨터에 로그인한 채 두기', '여럿이 쓰는 컴퓨터에 내 계정으로 OneDrive를 로그인하면 내 OneDrive 전체가 그 컴퓨터에 내려옵니다. 공용 컴퓨터에는 학원에서 정한 계정만 씁니다.'),
+    ('엑셀 파일 직접 고치기', '마스터 엑셀 파일은 Compass만 씁니다. Excel에서 열어 저장하면 Compass의 저장과 겹칩니다.')),
+]),
+('동기화 확인하기', '컴퓨터를 끄기 전, 그리고 다른 곳에서 이어 쓰기 전에 확인합니다.', [
+ ST('작업 표시줄(Mac은 메뉴 막대)의 OneDrive 구름 아이콘을 봅니다.', '누르면 「파일이 동기화되었습니다」 또는 「최신 상태」처럼 나옵니다. 화살표가 돌고 있으면 끝날 때까지 기다립니다.', '그 뒤에 컴퓨터를 끄거나 덮습니다.'),
+ N('Logbook에서 「저장됨」은 이 컴퓨터의 폴더에 저장됐다는 뜻입니다. 다른 컴퓨터에서 보이려면 OneDrive가 그 파일을 올려야 합니다. 보통 몇 초면 됩니다.'),
+ TB(('구름에 빨간 X', '동기화 오류. 아이콘을 눌러 안내를 읽습니다.'), ('구름에 사선', '로그인이 풀렸거나 OneDrive가 꺼진 상태. 다시 로그인합니다.'), ('일시 중지 표시', '동기화가 멈춰 있음. 아이콘을 눌러 다시 시작합니다.')),
+]),
+('문제가 생겼을 때', '', [
+ FAQ(('공유됨에 폴더가 안 보입니다.', '원장님이 공유한 이메일과 지금 로그인한 계정이 같은지 확인하세요. 다른 계정이면 원장님께 그 계정으로 다시 공유해 달라고 하세요.'),
+     ('컴퓨터에 폴더가 안 나타납니다.', '3장의 「내 파일에 바로 가기 추가」를 했는지, 컴퓨터의 OneDrive가 같은 계정으로 로그인되어 있는지 확인하세요. 몇 분 걸릴 수 있습니다.'),
+     ('폴더가 아니라 인터넷 바로 가기 파일로 보입니다.', 'OneDrive 쪽 문제로 가끔 생깁니다. 저절로 폴더로 바뀔 때까지 기다리거나 원장님께 알려 주세요. 그동안은 앱을 연결할 수 없습니다.'),
+     ('파일 이름 뒤에 컴퓨터 이름이나 날짜가 붙은 사본이 생겼습니다.', '두 곳에서 동시에 같은 파일을 고쳤다는 뜻입니다. 지우지 말고 원장님께 알려 주세요. Logbook은 다음에 열 때 사본을 합칠지 물어봅니다.'),
+     ('앱에서 폴더를 고를 때 수정 허용을 못 누르겠습니다.', '공유 권한이 「보기 가능」일 수 있습니다. 원장님께 「편집 가능」으로 바꿔 달라고 하세요.')),
+ P('공식 안내: ' + A(MS + 'fix-onedrive-sync-problems-on-mac', 'Mac에서 OneDrive 동기화 문제 해결') + ', ' + A(MS + 'how-to-access-onedrive-settings', 'OneDrive 설정에 액세스하는 방법')),
+]),
+]
+page('onedrive', 'OneDrive', 'ONEDRIVE · 폴더 연결', '학원 폴더를 내 컴퓨터에 안전하게 연결하는 방법과, 켜면 안 되는 설정을 정리했습니다. 선생님은 3장부터 보면 됩니다.', 'planner', [('logbook', 'Logbook 메뉴얼'), ('compass', 'Compass 메뉴얼')], ONE, title='OneDrive 설정 가이드', btn=('../', '설치 가이드로 →'), icon='../../icon-512.png')
