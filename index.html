@@ -38,8 +38,8 @@ main{position:relative;z-index:3;margin-top:-150px;padding-bottom:70px}
 .app ul{list-style:none;padding:0;margin:18px 0 24px;display:flex;flex-wrap:wrap;gap:8px}
 .app li{font-size:13px;font-weight:600;padding:7px 12px;border-radius:999px;background:#EAF6FD;color:#0F75BC}
 .app.d li{background:#FFF0EA;color:#D8481D}
-.go{margin-top:auto;display:inline-flex;align-items:center;gap:8px;font-weight:700;color:#0F75BC;font-size:16px}
-.go i{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#0F75BC;color:#fff;font-style:normal;transition:transform .18s}.app:hover .go i{transform:translateX(5px)}
+.acts{margin-top:auto;display:flex;align-items:center;gap:12px}.go{display:inline-flex;align-items:center;gap:10px;font-weight:700;color:#fff;background:#0F75BC;font-size:16px;text-decoration:none;padding:11px 12px 11px 20px;border-radius:999px}.more{font-weight:700;color:#0F75BC;text-decoration:none;font-size:15.5px;padding:11px 18px;border-radius:999px;background:#EAF6FD}.more:hover{background:#D9EEFA}
+.go i{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#fff;color:#0F75BC;font-style:normal;transition:transform .18s}.go:hover i{transform:translateX(4px)}
 section{margin-top:74px}
 .sk{font-size:12px;letter-spacing:.22em;font-weight:700;color:#F1592A}
 .st{font-size:30px;letter-spacing:-.02em;margin:8px 0 26px;font-weight:800}
@@ -73,10 +73,10 @@ footer{margin-top:60px;display:flex;align-items:center;gap:14px;color:#7B8FA3;fo
 </div></header>
 <main><div class="wrap">
 <div class="apps">
-<a class="app" href="planner/"><img class="ic" src="planner/icon-192.png" alt=""><div class="who">항해일지 · 레슨 플래너</div><h2>Logbook</h2><p>매 수업을 적는 항해일지입니다. 오늘 수업을 열고, 출석과 숙제를 체크하고, Lesson plan을 적습니다. 워크북 차시가 자동으로 채워집니다.</p>
-<ul><li>출석 · 숙제</li><li>Lesson plan</li><li>Quiz · Book Test</li><li>출석부 · Absentee Note</li></ul><span class="go">열기 <i>→</i></span></a>
-<a class="app d" href="dashboard/"><img class="ic" src="dashboard/icon-192.png" alt=""><div class="who">나침반 · 성적 대시보드</div><h2>Compass</h2><p>학생이 어디쯤 왔고 어디로 가야 할지 알려 주는 나침반입니다. 모든 선생님의 수업 기록과 시험 성적이 모입니다. 학생별 성장과 수업 성실도를 한눈에 봅니다.</p>
-<ul><li>성적 · 리포트</li><li>수업 기록 모아 보기</li><li>Book Test 영역 분석</li><li>담임 코멘트</li></ul><span class="go">열기 <i>→</i></span></a>
+<div class="app"><img class="ic" src="planner/icon-192.png" alt=""><div class="who">항해일지 · 레슨 플래너</div><h2>Logbook</h2><p>매 수업을 적는 항해일지입니다. 오늘 수업을 열고, 출석과 숙제를 체크하고, Lesson plan을 적습니다. 워크북 차시가 자동으로 채워집니다.</p>
+<ul><li>출석 · 숙제</li><li>Lesson plan</li><li>Quiz · Book Test</li><li>출석부 · Absentee Note</li></ul><div class="acts"><a class="go" href="planner/">열기 <i>→</i></a><a class="more" href="guide/logbook/">기능 보기</a></div></div>
+<div class="app d"><img class="ic" src="dashboard/icon-192.png" alt=""><div class="who">나침반 · 성적 대시보드</div><h2>Compass</h2><p>학생이 어디쯤 왔고 어디로 가야 할지 알려 주는 나침반입니다. 모든 선생님의 수업 기록과 시험 성적이 모입니다. 학생별 성장과 수업 성실도를 한눈에 봅니다.</p>
+<ul><li>성적 · 리포트</li><li>수업 기록 모아 보기</li><li>Book Test 영역 분석</li><li>담임 코멘트</li></ul><div class="acts"><a class="go" href="dashboard/">열기 <i>→</i></a><a class="more" href="guide/compass/">기능 보기</a></div></div>
 </div>
 <section id="install"><div class="sk">GET STARTED</div><div class="st">세 단계면 준비 끝</div>
 <div class="steps">
@@ -89,7 +89,7 @@ footer{margin-top:60px;display:flex;align-items:center;gap:14px;color:#7B8FA3;fo
 <div class="fact"><h3>항상 최신 버전</h3><p>앱을 열 때마다 새 버전을 자동으로 받습니다. 따로 업데이트할 것이 없습니다.</p></div>
 <div class="fact"><h3>집에서도 학원에서도</h3><p>같은 폴더만 연결하면 어느 컴퓨터에서든 같은 기록이 이어집니다.</p></div>
 </div>
-<a class="guide" href="guide/"><div><div class="sk">TEACHER GUIDE</div><h3>사용 가이드</h3><p>준비물, 처음 설정 7단계, 매일 쓰는 순서, 꼭 지킬 다섯 가지, 문제가 생겼을 때 해결법을 한 페이지에 모았습니다.</p></div><span class="btn p">가이드 열기 →</span></a>
+<a class="guide" href="guide/"><div><div class="sk">TEACHER GUIDE</div><h3>설치와 사용 가이드</h3><p>준비물, 처음 설정 7단계, 매일 쓰는 순서, 꼭 지킬 다섯 가지, 문제가 생겼을 때 해결법을 한 페이지에 모았습니다.</p></div><span class="btn p">설치 가이드 →</span></a>
 </section>
 <footer><img src="logo.png" alt="MayFlower"><span>MayFlower English · Always Be Connecting Dots</span></footer>
 </div></main></body></html>
