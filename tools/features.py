@@ -39,7 +39,13 @@ figcaption{font-size:13.5px;color:#7B8FA3;margin-top:8px;text-align:center}
 dl.faq{margin:8px 0}dl.faq dt{font-weight:700;margin-top:14px;color:#0B2A45}dl.faq dt:before{content:"Q. ";color:#F1592A}dl.faq dd{margin:4px 0 0;color:#33495E;font-size:15.5px}
 kbd{font:600 13px ui-monospace,Menlo,monospace;background:#fff;border:1px solid #C9D6E2;border-bottom-width:2px;border-radius:6px;padding:1px 6px;color:#0B2A45}
 .foot{color:#7B8FA3;font-size:13.5px}
-@media(max-width:900px){.lay{grid-template-columns:1fr;gap:20px}nav.toc{position:static;max-height:none}th{width:36%}}
+@media(max-width:900px){.lay{grid-template-columns:1fr;gap:22px;padding-top:0}th{width:34%}
+.top{flex-wrap:wrap}.top .r{margin-left:0;width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.top .r a{white-space:nowrap;font-size:13px;padding:7px 13px}
+.hh{gap:14px;margin-top:22px;align-items:flex-start}.hh img{width:64px;height:64px;border-radius:16px}.lead{font-size:15px}.hero{padding-bottom:28px}
+nav.toc{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;border-radius:0;margin:0 -4vw;padding:9px 4vw;max-height:none;box-shadow:0 6px 16px rgba(11,42,69,.1)}nav.toc::-webkit-scrollbar,.top .r::-webkit-scrollbar{display:none}
+nav.toc .t{display:none}nav.toc a{white-space:nowrap;flex:none;background:#F2F8FC;border-radius:999px;padding:6px 13px;font-size:13.5px;gap:6px}nav.toc a.on{background:#0F75BC;color:#fff}nav.toc a.on b{color:#FFD2C2}nav.toc a b{min-width:0}
+html{scroll-padding-top:64px}h2{font-size:24px}h3{font-size:18px;margin-top:26px}p,ol.st>li{font-size:15.5px}.intro{font-size:16px}table{font-size:14px}th,td{padding:9px 10px}ol.st>li{padding-left:38px}
+main section{padding-bottom:34px;margin-bottom:34px}.note,.warn{font-size:14.5px}figure{margin:14px 0 18px}.tag{white-space:normal}}
 @media print{.hero{color:#000;background:none;padding:0}.lead{color:#333}.btn,.top .r,nav.toc{display:none}.lay{display:block}main section{break-inside:auto}figure,table,.note,.warn{break-inside:avoid}}'''
 T = lambda s: f'<span class="tag">{s}</span>'
 K = lambda s: f'<kbd>{s}</kbd>'
@@ -67,7 +73,7 @@ def page(slug, name, kicker, lead, app, other, chapters):
 <div class="wrap lay"><nav class="toc"><div class="t">목차</div>{toc}</nav>
 <main>{secs}
 <p class="foot">화면 속 학생 이름과 점수는 설명을 위해 지어낸 것입니다. 그림을 누르면 크게 볼 수 있습니다. 이 페이지는 인쇄해서 책자로 써도 됩니다(Ctrl + P).</p></main></div>
-<script>const L=[...document.querySelectorAll('nav.toc a')],S=L.map(a=>document.querySelector(a.getAttribute('href')));addEventListener('scroll',()=>{{let k=0;S.forEach((s,i)=>{{if(s.getBoundingClientRect().top<140)k=i}});L.forEach((a,i)=>a.classList.toggle('on',i===k))}},{{passive:true}});</script>
+<script>const L=[...document.querySelectorAll('nav.toc a')],S=L.map(a=>document.querySelector(a.getAttribute('href')));addEventListener('scroll',()=>{{let k=0;S.forEach((s,i)=>{{if(s.getBoundingClientRect().top<140)k=i}});L.forEach((a,i)=>a.classList.toggle('on',i===k));const n=L[k].parentNode;if(n.scrollWidth>n.clientWidth)n.scrollLeft=L[k].offsetLeft-n.clientWidth/2+L[k].offsetWidth/2}},{{passive:true}});</script>
 </body></html>'''
     d = f'{out}/guide/{slug}'; os.makedirs(d, exist_ok=True); open(f'{d}/index.html', 'w', encoding='utf8').write(html)
 
@@ -432,5 +438,5 @@ COM = [
      ('잘못 저장했습니다.', '엑셀 「변경기록」 탭에서 무엇이 바뀌었는지 볼 수 있습니다. 점수는 다시 입력해 저장하면 됩니다. 크게 잘못됐다면 더 고치지 말고 원장님께 알려 주세요.')),
 ]),
 ]
-page('logbook', 'Logbook', '항해일지 · 레슨 플래너', '화면마다 무엇을 누르고 어떤 순서로 쓰는지 정리한 사용 설명서입니다. 처음이라면 1장부터, 익숙하다면 왼쪽 목차에서 필요한 장만 보세요.', 'planner', ('compass', 'Compass'), LOG)
-page('compass', 'Compass', '나침반 · 성적 대시보드', '점수 입력부터 리포트 인쇄, 학기 말 반 편성까지 화면별로 정리한 사용 설명서입니다. 왼쪽 목차에서 필요한 장을 고르세요.', 'dashboard', ('logbook', 'Logbook'), COM)
+page('logbook', 'Logbook', '항해일지 · 레슨 플래너', '화면마다 무엇을 누르고 어떤 순서로 쓰는지 정리한 사용 설명서입니다. 처음이라면 1장부터, 익숙하다면 목차에서 필요한 장만 보세요.', 'planner', ('compass', 'Compass'), LOG)
+page('compass', 'Compass', '나침반 · 성적 대시보드', '점수 입력부터 리포트 인쇄, 학기 말 반 편성까지 화면별로 정리한 사용 설명서입니다. 목차에서 필요한 장을 고르세요.', 'dashboard', ('logbook', 'Logbook'), COM)
