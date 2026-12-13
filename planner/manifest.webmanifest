@@ -1,6 +1,6 @@
 {
- "name": "MayFlower Lesson Planner",
- "short_name": "Lesson Planner",
+ "name": "Logbook",
+ "short_name": "Logbook",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",

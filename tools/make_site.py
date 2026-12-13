@@ -26,12 +26,15 @@ def icons(d):
         s = int(n * .86); r = min(s / im.width, s / im.height)
         t = im.resize((int(im.width * r), int(im.height * r)), Image.LANCZOS)
         bg.alpha_composite(t, ((n - t.width) // 2, (n - t.height) // 2)); bg.convert('RGB').save(f'{d}/icon-{n}.png')
-def app(src, sub, name, short):
+def app(src, sub, name, short, rename=()):
     d = f'{out}/{sub}'; os.makedirs(d, exist_ok=True)
     s = open(src, encoding='utf8').read()
     for a, b in SCRUB:
         s = s.replace(a, b).replace(a.replace('\\t', '\t'), b.replace('\\t', '\t'))
     assert '장하리' not in s
+    for x, y in rename:  # app names for the hosted copy
+        assert x in s, x
+        s = s.replace(x, y)
     k = s.find('const EMB_LIB=')
     if k >= 0:  # academy library list (titles, copies, loans): the master xlsx tabs are the source, keep it out of the public copy
         _, e = json.JSONDecoder().raw_decode(s, k + 14)
@@ -46,8 +49,14 @@ def app(src, sub, name, short):
     for f in ('192', '512', 'mask-192', 'mask-512'):  # app icons drawn per app (icons/<sub>.svg)
         shutil.copy(f'{ICONS}/{sub}-{f}.png', f'{d}/icon-{f}.png')
     return hashlib.md5(s.encode()).hexdigest()[:8]
-app(planner, 'planner', 'MayFlower Lesson Planner', 'Lesson Planner')
-app(grade, 'dashboard', 'MayFlower 성적관리', '성적관리')
+app(planner, 'planner', 'Logbook', 'Logbook', [
+    ('<title>MayFlower Lesson Planner</title>', '<title>Logbook</title>'),
+    ('MAY FLOWER<span>Lesson Planner</span>', 'MAY FLOWER<span>Logbook</span>'),
+    ('<h1>Lesson Planner</h1>', '<h1>Logbook</h1>')])
+app(grade, 'dashboard', 'Compass', 'Compass', [
+    ('<title>MayFlower 성적·리포트</title>', '<title>Compass</title>'),
+    ('<b>MayFlower</b><span class="tagline">', '<b>Compass</b><span class="tagline">'),
+    ('<b>MayFlower 성적·리포트</b><span class="lab">', '<b>Compass</b><span class="lab">성적·리포트 · ')])
 icons(out)
 _l = Image.open(logo).convert('RGBA'); _l = _l.crop(_l.getbbox()); _l.thumbnail((480, 480), Image.LANCZOS); _l.save(f'{out}/logo.png')
 open(f'{out}/.nojekyll', 'w').write('')
