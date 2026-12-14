@@ -51,11 +51,11 @@ def app(src, sub, name, short, rename=()):
     return hashlib.md5(s.encode()).hexdigest()[:8]
 app(planner, 'planner', 'Logbook', 'Logbook', [
     ('<title>MayFlower Lesson Planner</title>', '<title>Logbook</title>'),
-    ('MAY FLOWER<span>Lesson Planner</span>', 'MAY FLOWER<span>Logbook</span>'),
+    ('MAY FLOWER<span>Lesson Planner</span>', '<div style="display:flex;flex-direction:column;line-height:1.05;letter-spacing:0"><b style="font-size:21px;font-weight:800;color:var(--deep);letter-spacing:-.01em">Logbook</b><i style="font-style:normal;font-size:11px;font-weight:700;color:var(--mark);letter-spacing:.02em;margin-top:3px">MayFlower</i></div>'),
     ('<h1>Lesson Planner</h1>', '<h1>Logbook</h1>')])
 app(grade, 'dashboard', 'Compass', 'Compass', [
     ('<title>MayFlower 성적·리포트</title>', '<title>Compass</title>'),
-    ('<b>MayFlower</b><span class="tagline">', '<b>Compass</b><span class="tagline">'),
+    ('<b>MayFlower</b><span class="tagline">', '<b style="font-size:21px;font-weight:800;color:#0F75BC;letter-spacing:-.01em;line-height:1.05">Compass</b><i style="display:block;font-style:normal;font-size:11px;font-weight:700;color:#F1592A;letter-spacing:.02em;margin-top:3px">MayFlower</i><span class="tagline" style="display:none">'),
     ('<b>MayFlower 성적·리포트</b><span class="lab">', '<b>Compass</b><span class="lab">성적·리포트 · ')])
 icons(out)
 _l = Image.open(logo).convert('RGBA'); _l = _l.crop(_l.getbbox()); _l.thumbnail((480, 480), Image.LANCZOS); _l.save(f'{out}/logo.png')
