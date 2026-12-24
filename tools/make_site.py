@@ -64,6 +64,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 shutil.copy(f'{HERE}/landing.html', f'{out}/index.html')  # landing page lives in landing.html
 shutil.copy(f'{ICONS}/ship.png', f'{out}/ship.png')
 os.makedirs(f'{out}/guide', exist_ok=True); shutil.copy(f'{HERE}/guide.html', f'{out}/guide/index.html')
+shutil.copytree(f'{HERE}/projects', f'{out}/projects', dirs_exist_ok=True)  # what is being built now (projects/ page, public-safe copy)
 shutil.copytree(f'{HERE}/shots', f'{out}/shots', dirs_exist_ok=True)  # screenshots with made-up names
 import subprocess; subprocess.run([sys.executable, f'{HERE}/features.py', out], check=True)
 
