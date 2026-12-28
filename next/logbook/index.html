@@ -1479,7 +1479,7 @@ const RT = {};
   RT.resume = async () => { paused = false; openAt = Date.now(); prevOwner = seenOwner; bar(''); lastBody = ''; await flush(true, true); if (RT.redraw) RT.redraw(); };
   // ===== 새 DB 저장 (폴더 저장 대신) =====
   const CL = window.CLOUD, MD = CL.model, base = new Map(), sigs = new Map(), hold = new Set();
-  const PLN = () => 'planners/' + CL.uid, NOTDOC = ['lessons', 'classes', 'teacher', 'deleted', 'setsModified', 'exportedAt', 'schema', 'restoredAt', 'openBy'];
+  const PLN = () => 'planners/' + CL.uid, NOTDOC = ['lessons', 'classes', 'teacher', 'deleted', 'setsModified', 'exportedAt', 'schema', 'restoredAt', 'openBy', 'fromDb'];
   const owner = () => ({ teacherUid: CL.uid, recordOf: RT.me });
   const classOf = id => DOC.classes.find(c => c.id === id) || archived.find(c => c.id === id);
   let lastKey = 0; document.addEventListener('input', () => { lastKey = Date.now(); }, true);
