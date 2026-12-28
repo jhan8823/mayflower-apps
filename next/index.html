@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>MayFlower 연습판</title>
+<style>
+:root{--ink:#1d2a3a;--dim:#66758a;--line:#dde4ec;--bg:#f4f7fa;--card:#fff;--blue:#1f6fd6;--green:#1b7f4d;--red:#b3352b;--amber:#8a5a00}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all}
+[hidden]{display:none!important}
+header{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 16px;background:var(--card);border-bottom:1px solid var(--line)}
+header b{font-size:17px}
+.fake{padding:2px 10px;border-radius:99px;background:#fff0cf;color:var(--amber);font-size:13px}
+#sync{margin-left:auto;padding:3px 11px;border-radius:99px;font-size:13px}
+#sync.ok{background:#e0f3e8;color:var(--green)}#sync.wait{background:#fff0cf;color:var(--amber)}
+main{max-width:860px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+.center{max-width:460px;margin:8vh auto 0}
+h1{font-size:20px;margin:0 0 8px}h2{font-size:16px;margin:0 0 10px}
+p{margin:0 0 10px}.dim,small{color:var(--dim)}small{display:block;font-size:13px}
+button{font:inherit;color:inherit;min-height:40px;padding:6px 14px;border:1px solid var(--line);border-radius:9px;background:#fff;cursor:pointer}
+button:hover:not(:disabled){border-color:var(--blue)}button:focus-visible{outline:3px solid #9cc3f5}
+button:disabled{cursor:default;opacity:.55}
+button.main{background:var(--blue);border-color:var(--blue);color:#fff}
+#classes{display:flex;gap:8px;flex-wrap:wrap}
+.cls{text-align:left}.cls.on{border-color:var(--blue);background:#eaf2fd}
+.stu{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;padding:9px 0;border-top:1px solid var(--line)}
+.stu>b{flex:1 1 130px}
+.seg{display:flex}.seg button{border-radius:0;margin-left:-1px;padding:6px 12px}
+.seg button:first-child{border-radius:9px 0 0 9px;margin:0}.seg button:last-child{border-radius:0 9px 9px 0}
+.seg .on{opacity:1;color:#fff}.seg .on.here,.seg .on.done{background:var(--green)}.seg .on.late,.seg .on.part{background:var(--amber)}.seg .on.absent,.seg .on.none{background:var(--red)}
+.user,.chg,.chk{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.user>div,.chg>span,.chk>span{flex:1;min-width:0;overflow-wrap:anywhere}
+.tag{padding:2px 9px;border-radius:99px;background:var(--bg);font-size:13px}
+.good{color:var(--green)}.badt{color:var(--red)}
+code{overflow-wrap:anywhere;background:var(--bg);padding:1px 5px;border-radius:5px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);width:max-content;max-width:92vw;padding:10px 16px;border-radius:10px;background:var(--ink);color:#fff}
+#toast.bad{background:var(--red)}
+li{margin-bottom:4px}
+</style>
+</head>
+<body>
+<header><b>MayFlower 연습판</b><span class="fake">가짜 데이터만 써요</span><span id="sync" role="status"></span></header>
+<main>
+<section id="load"><p class="dim center">여는 중이에요…</p></section>
+<section id="out" hidden><div class="card center">
+  <h1>로그인</h1>
+  <p>새 DB가 잘 되는지 눌러 보는 연습 화면이에요. 지금 쓰는 Compass, Logbook과는 이어져 있지 않아요.</p>
+  <button id="login" class="main">구글로 로그인</button>
+</div></section>
+<section id="pending" hidden><div class="card center">
+  <h1>승인을 기다리고 있어요</h1>
+  <p id="pendtext"></p><p class="dim" id="who"></p>
+  <details><summary>내가 첫 원장이에요</summary>
+    <ol><li>Firebase 콘솔에서 Firestore › <code>users</code> › <code id="myuid"></code> 문서를 열어요.</li>
+    <li><code>status</code> 값을 <code>ok</code>로 바꿔요.</li>
+    <li>「필드 추가」로 <code>role</code> 칸(string)을 만들고 <code>admin</code>을 넣어요.</li></ol>
+    <p>바꾸면 이 화면이 저절로 넘어가요.</p></details>
+  <p></p><button class="logout">로그아웃</button>
+</div></section>
+<section id="app" hidden>
+  <div class="card"><h2>반</h2><p id="empty" class="dim"></p><div id="classes"></div>
+    <button id="mkclass" hidden>내 연습 반 만들기</button></div>
+  <div class="card" id="lesson" hidden><h2 id="ltitle"></h2><p id="lro" class="dim">다른 선생님 수업이라 보기만 할 수 있어요.</p><div id="marks"></div></div>
+  <div class="card"><h2>최근에 바꾼 기록</h2><div id="changes"></div></div>
+  <div class="card" id="admin" hidden><h2>선생님 승인</h2><div id="users"></div>
+    <p></p><button id="seed">가짜 데이터 넣기</button><small>다시 눌러도 같은 자료가 덮일 뿐 늘어나지 않아요. 눌러 둔 출결은 그대로예요.</small></div>
+  <div class="card"><h2>권한 시험</h2><p class="dim">막혀야 하는 일을 일부러 해 보고, 정말 막히는지 알려 줘요.</p>
+    <button id="check">시험하기</button><div id="checks"></div></div>
+  <p><span class="tag" id="role"></span> <button class="logout">로그아웃</button></p>
+</section>
+</main>
+<div id="toast" role="alert" hidden></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
