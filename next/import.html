@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>새 DB로 옮기기</title>
+<style>
+:root{--ink:#1d2a3a;--dim:#66758a;--line:#dde4ec;--bg:#f4f7fa;--card:#fff;--blue:#1f6fd6;--green:#1b7f4d;--red:#b3352b;--amber:#8a5a00}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all}
+[hidden]{display:none!important}
+header{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 16px;background:var(--card);border-bottom:1px solid var(--line)}
+header b{font-size:17px}
+.fake{padding:2px 10px;border-radius:99px;background:#fff0cf;color:var(--amber);font-size:13px}
+#sync{margin-left:auto;padding:3px 11px;border-radius:99px;font-size:13px}
+#sync.ok{background:#e0f3e8;color:var(--green)}#sync.wait{background:#fff0cf;color:var(--amber)}
+main{max-width:860px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+.center{max-width:460px;margin:8vh auto 0}
+h1{font-size:20px;margin:0 0 8px}h2{font-size:16px;margin:0 0 10px}
+p{margin:0 0 10px}.dim,small{color:var(--dim)}small{display:block;font-size:13px}
+button{font:inherit;color:inherit;min-height:40px;padding:6px 14px;border:1px solid var(--line);border-radius:9px;background:#fff;cursor:pointer}
+button:hover:not(:disabled){border-color:var(--blue)}button:focus-visible{outline:3px solid #9cc3f5}
+button:disabled{cursor:default;opacity:.55}
+button.main{background:var(--blue);border-color:var(--blue);color:#fff}
+#classes{display:flex;gap:8px;flex-wrap:wrap}
+.cls{text-align:left}.cls.on{border-color:var(--blue);background:#eaf2fd}
+.stu{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;padding:9px 0;border-top:1px solid var(--line)}
+.stu>b{flex:1 1 130px}
+.seg{display:flex}.seg button{border-radius:0;margin-left:-1px;padding:6px 12px}
+.seg button:first-child{border-radius:9px 0 0 9px;margin:0}.seg button:last-child{border-radius:0 9px 9px 0}
+.seg .on{opacity:1;color:#fff}.seg .on.here,.seg .on.done{background:var(--green)}.seg .on.late,.seg .on.part{background:var(--amber)}.seg .on.absent,.seg .on.none{background:var(--red)}
+.user,.chg,.chk{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.user>div,.chg>span,.chk>span{flex:1;min-width:0;overflow-wrap:anywhere}
+.tag{padding:2px 9px;border-radius:99px;background:var(--bg);font-size:13px}
+.good{color:var(--green)}.badt{color:var(--red)}
+code{overflow-wrap:anywhere;background:var(--bg);padding:1px 5px;border-radius:5px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);width:max-content;max-width:92vw;padding:10px 16px;border-radius:10px;background:var(--ink);color:#fff}
+#toast.bad{background:var(--red)}
+li{margin-bottom:4px}
+table{width:100%;border-collapse:collapse}td,th{padding:6px 4px;border-top:1px solid var(--line);text-align:left;font-weight:400}th{color:var(--dim);border:0}
+td:nth-child(n+2),th:nth-child(n+2){text-align:right;white-space:nowrap}
+label{display:block;margin:0 0 12px}input[type=file],select,input[type=number]{font:inherit;max-width:100%;display:block;margin-top:4px;min-height:36px}
+details{border-top:1px solid var(--line);padding:8px 0}summary{cursor:pointer}ul{margin:6px 0 0;padding-left:20px;max-height:260px;overflow:auto}
+.check{display:flex;gap:8px;align-items:flex-start}.check input{width:20px;height:20px;flex:none;margin:2px 0}
+progress{width:100%;height:14px}
+</style>
+</head>
+<body>
+<header><b>새 DB로 옮기기</b><a href="./" style="margin-left:auto">연습판으로</a></header>
+<main>
+<section id="gate"><div class="card center"><p id="gatetext">여는 중이에요…</p></div></section>
+<section id="tool" hidden>
+  <div class="card"><h2>1. 파일 고르기</h2>
+    <p class="dim">원본 파일은 읽기만 해요. 「새 DB에 넣기」를 누르기 전에는 아무것도 인터넷으로 나가지 않아요.</p>
+    <label>성적관리 마스터 엑셀<input type="file" id="master" accept=".xlsx"></label>
+    <label>Logbook 수업기록 (선생님이 여러 명이면 모두 골라요)<input type="file" id="planners" accept=".json" multiple></label>
+    <label id="termbox" hidden>지금 반의 학기(연도)<input type="number" id="term"></label>
+    <div id="teachers"></div>
+    <button id="preview" class="main" disabled>미리 보기</button></div>
+  <div class="card" id="result" hidden><h2>2. 미리 보기</h2>
+    <p id="verdict"></p><table id="stats"></table><p></p><div id="issues"></div></div>
+  <div class="card" id="write" hidden><h2>3. 새 DB에 넣기</h2>
+    <table id="plan"></table><p></p><div id="plandetail"></div>
+    <label class="check"><input type="checkbox" id="agree"><span>고른 파일의 내용(학생 이름, 점수, 수업 기록)이 Firebase로 올라가는 것을 알고 있어요.</span></label>
+    <button id="go" class="main" disabled>새 DB에 넣기</button>
+    <p></p><progress id="bar" value="0" max="1" hidden></progress><p id="done" role="status"></p></div>
+</section>
+</main>
+<div id="toast" role="alert" hidden></div>
+<script type="module" src="import.js"></script>
+</body>
+</html>
