@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>Homework</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0F75BC">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="gate" class="gate" hidden></div>
+<header>
+  <div class="brand"><img src="logo.png" alt=""><div><h1>Homework</h1><span>Always Be Connecting Dots</span></div></div>
+  <nav aria-label="화면"><button data-v="w" aria-pressed="true">숙제 쓰기</button><button data-v="r" aria-pressed="false">루틴</button><button data-v="p" aria-pressed="false">인쇄</button><button data-v="s" id="vS" aria-pressed="false" hidden>설정</button></nav>
+  <select class="bt" id="csel" aria-label="반 고르기"></select>
+  <div class="wk" id="fwrap"><button class="bt" id="prev" aria-label="앞 2주">‹</button><select class="bt" id="fsel" aria-label="2주 고르기"></select><button class="bt" id="next" aria-label="다음 2주">›</button></div>
+  <span class="sp"></span><span id="sync" role="status"></span><span id="me"></span>
+</header>
+<div id="demo" class="demo" hidden><b>연습 화면이에요.</b> 반, 선생님, 숙제는 모두 지어낸 것이고, 쓴 내용은 이 브라우저에만 남아요. 오른쪽 위에서 원장과 선생님을 바꿔 볼 수 있어요. <a href="guide.html" target="_blank" rel="noopener">쓰는 법</a> <button class="lnk" id="dr">처음으로</button></div>
+<main id="scrW">
+  <aside>
+    <section class="c"><h2>숙제 넣기</h2><p id="tT"></p>
+      <div class="tp"><select class="bt" id="tB" aria-label="루틴이나 워크북"></select><select class="bt" id="tU" aria-label="Lesson이나 Unit"></select><select class="bt" id="tN" aria-label="숙제 순서"></select><div class="pv inks" id="tV"></div>
+      <div class="row"><button class="prim" id="t1">이 칸에 넣기</button><button class="lnk" id="tW">이번 주 끝까지</button><button class="lnk" id="tA">2주 끝까지</button></div>
+      <div class="row"><button class="lnk" id="rE">쪽수 표</button><button class="lnk" id="rN">새 루틴 만들기</button></div></div></section>
+    <section class="c"><h2>인쇄 전 점검 <span class="n" id="issn"></span></h2><div class="iss" id="iss"></div></section>
+    <section class="c"><h2>다 썼어요</h2><div id="done"></div></section>
+    <section class="c"><h2>자주 쓰는 숙제</h2><div class="bl" id="bl"></div></section>
+    <section class="c" id="spsec"><h2>특별한 날</h2><p id="spd"></p><div id="spe"></div></section>
+    <section class="c" id="satsec" hidden><h2>토요일 칸</h2><p id="satn"></p><div class="row"><button class="lnk" id="sat1">앞으로도 이 글로</button><button class="lnk" id="sat2">고정 글로 되돌리기</button></div></section>
+  </aside>
+  <div class="work">
+    <div class="note" id="note" hidden></div>
+    <div class="copy" id="copy" hidden></div>
+    <div class="tools inks" id="tools"></div>
+    <div class="empty" id="empty" hidden></div>
+    <div id="view"><div id="board" class="ed"></div></div>
+  </div>
+</main>
+<div id="scrR" class="scr" hidden></div><div id="scrP" class="scr" hidden></div><div id="scrS" class="scr" hidden></div>
+<div id="host" aria-hidden="true"></div><div id="paper" aria-hidden="true"></div>
+<dialog id="dlg"></dialog><div id="toast" role="status"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
