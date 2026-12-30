@@ -40,7 +40,7 @@ main{display:grid;grid-template-columns:286px minmax(0,1fr);gap:16px;padding:14p
 .inks .test,.pg .test{color:#EE0000}.inks .how,.pg .how{color:#7030A0}.inks .cnt,.pg .cnt{color:#00A3DD}.inks .sent,.pg .sent{color:#007BB8}.inks .tip,.pg .tip{color:#E36C0A}.inks .word,.pg .word{color:#388600}.pg .white{color:#fff}
 .inks .rec,.pg .rec{background:linear-gradient(#ff0,#ff0) 0 50%/100% 1.12em no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone}.inks .ac{text-align:center}
 /* ---- 종이: 여백 5mm. 과목마다 띠 하나, 선은 모두 같은 굵기와 색 ---- */
-.pg{--fs:8.5pt;--navy:#0B4F86;--rule:.25mm solid #7E9BB2;width:297mm;height:210mm;background:#fff;padding:5mm 5mm 0;position:relative;font:10pt/1.17 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:#111;overflow:hidden;box-shadow:0 3px 16px rgba(20,40,60,.16);isolation:isolate;font-variant-ligatures:no-contextual;font-feature-settings:'calt' 0}
+.pg{--fs:8.5pt;--lead:10pt;--navy:#0B4F86;--rule:.25mm solid #7E9BB2;width:297mm;height:210mm;background:#fff;padding:5mm 5mm 0;position:relative;font:10pt/1.17 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:#111;overflow:hidden;box-shadow:0 3px 16px rgba(20,40,60,.16);isolation:isolate;font-variant-ligatures:no-contextual;font-feature-settings:'calt' 0}
 .hd{display:grid;grid-template-columns:auto auto 1fr;gap:3mm;grid-template-rows:100%;align-items:end;position:relative;padding-right:19mm;height:18mm;padding-bottom:1.6mm;width:287mm}.hd img{height:11.4mm;display:block}.hd img:last-child{position:absolute;right:2mm;bottom:0;height:18mm}.hd span{display:block;font-size:9.5pt;line-height:1.1;color:#4A6377}.hd b{display:block;font-size:15pt;line-height:1.05;color:var(--navy)}
 .na{display:flex;gap:2mm;align-items:flex-end;font-weight:700;font-size:12pt;line-height:1;width:92mm;justify-self:end;padding-bottom:.6mm}.pg s{text-decoration:none;flex:1;border-bottom:.25mm solid #333;height:4mm;min-width:3mm}
 table.s{border-collapse:collapse;table-layout:fixed;width:287mm;height:1px}.s td,.s th{border:var(--rule);padding:0;vertical-align:top;font-weight:400;text-align:left}
@@ -48,7 +48,7 @@ table.s{border-collapse:collapse;table-layout:fixed;width:287mm;height:1px}.s td
 .pg [data-day]{all:unset;cursor:pointer;display:block;width:100%;height:6.3mm;line-height:6.3mm}.ed [data-day].on{box-shadow:inset 0 -.9mm 0 #FFC83D}.pg [data-day]:focus-visible{outline:.5mm solid #FFC83D;outline-offset:-.6mm}
 .cell{outline:0;font-size:var(--fs);position:relative;overflow-wrap:anywhere;word-break:keep-all;padding:1.1mm .8mm .8mm 5.6mm;line-height:var(--lh,1.17)}
 .cell>div{min-height:1.17em;white-space:pre-wrap}.cell>div.ac{text-align:center}tr.r .cell>div.ac{margin-left:-4.5mm}tr.r .cell>div.wd{text-align:center;margin-left:-4.5mm;font-weight:700}
-.cell>div.m,.cell>div.m .s6{font-size:calc(var(--fs) - 1pt)}
+tr.r .cell>div.m{--fs:var(--sub,7.5pt);font-size:var(--fs);text-wrap:balance}tr.r .cell>div.m .s6{font-size:inherit}
 .pg .s6{font-size:calc(var(--fs)*.857)}.pg .s8{font-size:calc(var(--fs)*1.143)}.pg .s9{font-size:calc(var(--fs)*1.286)}.pg .s10{font-size:calc(var(--fs)*1.43)}
 .up{display:inline-block;font:700 6.5pt/1 "IBM Plex Sans KR",sans-serif;color:#fff;background:#3a93cf;border-radius:1mm;padding:1mm 2mm}
 /* 띠 */
@@ -61,7 +61,7 @@ table.s{border-collapse:collapse;table-layout:fixed;width:287mm;height:1px}.s td
 .nu::before{content:attr(data-n);display:inline-block;box-sizing:border-box;font:700 8pt/3.5mm "IBM Plex Sans KR",sans-serif;width:4.2mm;height:4.2mm;border:.35mm solid var(--navy);border-radius:.8mm;background:#fff;color:#5B87A8;text-align:center}
 .bx::before{content:"";display:inline-block;box-sizing:border-box;width:4.2mm;height:4.2mm;border:.35mm solid var(--navy);border-radius:.8mm;background:#fff}
 /* 숙제 하나 = 할 일 하나: 체크 칸, 사이의 가는 줄, 딸린 설명은 옆에 옅은 막대 */
-tr.r .cell>.q{position:relative}tr.r .cell>.q:not(:first-child){margin-top:2.1mm}tr.r .cell>.q:not(:first-child)::before{content:"";position:absolute;left:-4.6mm;right:0;top:-1.05mm;border-top:.2mm solid #BCCBD7}tr.r .cell>:is(.wd,.ac)+.q{margin-top:1mm}tr.r .cell>:is(.wd,.ac)+.q::before{display:none!important}
+tr.r .cell>.q{position:relative;--fs:var(--lead);font-size:var(--fs)}tr.r .cell>.wd{font-size:9.5pt}tr.r .cell>.m1{margin-top:.6mm}tr.r .cell>.q:not(:first-child){margin-top:2.1mm}tr.r .cell>.q:not(:first-child)::before{content:"";position:absolute;left:-4.6mm;right:0;top:-1.05mm;border-top:.2mm solid #BCCBD7}tr.r .cell>:is(.wd,.ac)+.q{margin-top:1mm}tr.r .cell>:is(.wd,.ac)+.q::before{display:none!important}
 tr.r .cell>.m:not(.ac){position:relative}tr.r .cell>.m:not(.ac)::before{content:"";position:absolute;left:-1.5mm;top:0;bottom:0;width:.5mm;background:#C3D3DF}
 .chip{display:inline-block;background:var(--c,#4A6377);color:#fff!important;font-weight:700;border-radius:1mm;padding:.35mm 1.7mm .45mm 1.4mm;font-size:8.8pt;line-height:1.15;white-space:nowrap;letter-spacing:0}.chip *{color:#fff!important;background:none!important;text-decoration:none!important;font-size:inherit!important}
 .chip::before{content:"";display:inline-block;width:3mm;height:3mm;margin-right:.9mm;vertical-align:-.5mm;background:var(--i) center/contain no-repeat}.chip.etc::before{display:none}
