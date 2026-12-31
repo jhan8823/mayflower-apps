@@ -9197,53 +9197,17 @@ const MFLP = (function () {
       ${X.Q.length ? `<div class="sp-k lp-k" style="margin-top:12px"><div><b>${X.qAvg == null ? '–' : X.qAvg + '%'}</b><small>Quiz 평균 (3개월, ${X.qN}회)</small></div><div><b>${X.low}</b><small title="따로 적지 않았으면 만점의 70%가 통과 점수예요">통과 점수 미달</small></div><div><b>${X.re}</b><small>재시험 본 횟수</small></div><div><b>${X.up == null ? '–' : (X.up > 0 ? '+' : '') + X.up + '%p'}</b><small>재시험에서 오른 정도</small></div></div>
         <table class="st sm lp-t"><thead><tr><th>Quiz (최근)</th><th>점수</th><th></th></tr></thead><tbody>${qz}</tbody></table>` : ''}</section>`;
   }
-  // ---- 담임 코멘트 초안 (Claude). 숫자와 판단은 앱이 계산한 것만 보내고, 이름 대신 학생번호를 보내요. ----
-  const CKEY = 'mf_claude_key', CMODEL = 'claude-sonnet-5-5';
+  // ---- 담임 코멘트 ----
   const cmYear = () => Math.max(...(S.d.years || [new Date().getFullYear()]));
-  function cmFacts(no) {
-    const d = S.d, s = d.byId[no] || {}, y = cmYear(), L = [];
-    L.push(`학생번호 ${no} · ${s['학년'] || ''} · 반 ${s['반'] || ''}`);
-    const sc = (d.scoreBy[no] || []).filter(r => +r['연도'] === y && r['만점']);
-    if (sc.length) L.push(`${y}년 성취도 시험: ` + sc.map(r => `${r['시험']} ${r['시험지']} ${r['영역']} ${r['점수']}/${r['만점']}`).join('; '));
-    const pv0 = (d.scoreBy[no] || []).filter(r => +r['연도'] === y - 1 && r['만점']);
-    if (pv0.length) L.push(`${y - 1}년 성취도 시험: ` + pv0.map(r => `${r['시험지']} ${r['영역']} ${r['점수']}/${r['만점']}`).join('; '));
-    try { const x = stOf(no); L.push(`앱이 본 상태: ${(ST_G.find(z => z[0] === x.g) || [])[1] || x.g}` + (x.sig.length ? ` (${x.sig.map(z => z.t).join(', ')})` : '')); } catch (e) {}
-    const T = of(no, dPlusL(-92)).all; if (T.n) L.push(`최근 3개월 수업: 출석 ${T.dayAtt ?? '–'}% (결석 ${T.abs}${T.mkN ? `, 그중 보강 ${T.mkN}` : ''}, 지각 ${T.late}), 숙제 완료율 ${T.hw ?? '–'}% (안 해 온 날 ${T.hwNone})${T.hwAbs ? `, 결석한 날에도 숙제를 해 온 날 ${T.hwAbs}` : ''}`);
-    const X = scores(no);
-    if (X.areas.length) L.push('Book Test 영역별 정답률 (괄호는 같이 본 학생 평균): ' + X.areas.map(a => `${a.k} ${a.p}%${a.cp == null ? '' : ` (${a.cp}%)`}`).join(', '));
-    X.B.slice(0, 3).forEach(r => L.push(`Book Test ${r.T.bookTitle || r.T.book} ${r.T.d}: ${r.score}/${r.T.max}`));
-    { const seen = new Set(); (d['BookTest'] || []).filter(b => b['학생번호'] === no && b['만점'] && String(b['스캔 파일'] || '') !== SRC).reverse().filter(b => !seen.has(b['책']) && seen.add(b['책'])).slice(0, 4).forEach(b => L.push(`Book Test ${b['책']} ${b['시험 날짜'] || ''}: ${b['점수']}/${b['만점']}`)); }
-    const names = [s['이름'], s['영어이름']].filter(Boolean), hide = t => names.reduce((a, n) => a.split(n).join('학생'), t);
-    of(no, dPlusL(-92)).notes.forEach(n => L.push(`선생님 메모 ${n.d} (${n.s}): ${hide(n.note)}`));
-    return L;
-  }
-  async function cmAsk(no) {
-    const key = store.get(CKEY, ''); if (!key) throw new Error('Claude API 키를 먼저 넣어 주세요');
-    const body = { model: CMODEL, max_tokens: 3000, output_config: { effort: 'low' },
-      system: '당신은 한국 영어 학원의 담임 선생님을 돕습니다. 학부모 리포트에 들어갈 담임 한 줄 코멘트 초안을 한국어로 씁니다. 규칙: 아래 사실에 있는 내용만 쓰고 숫자를 새로 만들지 않습니다. 학생은 반드시 「{이름} 학생」이라고만 부르고(예: {이름} 학생은, {이름} 학생이), {이름} 바로 뒤에 조사를 붙이지 않습니다. 두 문장, 합쳐서 120자 안팎, 존댓말(~습니다). 잘한 점 하나와 다음에 함께 할 일 하나를 담습니다. 학생번호, 반 이름, 퍼센트 나열, 다른 학생과의 비교는 쓰지 않습니다. 초안 문장만 출력합니다.',
-      messages: [{ role: 'user', content: cmFacts(no).join('\n') }] };
-    const call = async fb => { const h = { 'content-type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' };
-      if (fb) h['anthropic-beta'] = 'server-side-fallback-2026-07-01';
-      return fetch('https://api.anthropic.com/v1/messages', { method: 'POST', headers: h, body: JSON.stringify(fb ? { ...body, fallbacks: 'default' } : body) }); };
-    let r = await call(true); if (r.status === 400) r = await call(false);          // 대체 모델 옵션을 못 받는 경우 그 옵션 없이 다시
-    const j = await r.json().catch(() => ({}));
-    if (!r.ok) throw new Error(r.status === 401 ? 'API 키가 맞지 않아요' : r.status === 429 ? '잠시 뒤에 다시 눌러 주세요 (요청이 많아요)' : (j.error && j.error.message) || ('Claude 응답 오류 ' + r.status));
-    if (j.stop_reason === 'refusal') throw new Error('Claude가 이 요청에는 초안을 쓰지 않았어요. 직접 적어 주세요.');
-    const txt = (j.content || []).filter(b => b.type === 'text').map(b => b.text).join('').trim(); if (!txt) throw new Error('초안이 비어서 왔어요. 다시 눌러 주세요.');
-    const s = S.d.byId[no] || {}; return txt.split('{이름}').join(s['영어이름'] || s['이름'] || '학생');
-  }
   function commentCard(no) {
-    const y = cmYear(), cur = (S.d.comment || {})[y + '|' + no] || '', has = !!store.get(CKEY, '');
+    const y = cmYear(), cur = (S.d.comment || {})[y + '|' + no] || '';
     return `<section class="lp-card lp-cm"><h3>담임 코멘트 <small>${y}년 리포트에 들어가는 한 줄</small></h3>
       <textarea id="lpCm" rows="3" placeholder="비어 있으면 리포트에 넣지 않아요">${esc(cur)}</textarea>
-      <div class="lp-cmb"><button class="btn sm" type="button" id="lpCmAi">Claude로 초안 만들기</button><button class="btn sm pri" type="button" id="lpCmSave">저장</button><button class="btn sm" type="button" id="lpCmKey">${has ? 'API 키 바꾸기' : 'API 키 넣기'}</button><span class="lab" id="lpCmMsg"></span></div>
-      <p class="lab" style="margin:6px 0 0">초안은 이 학생의 시험 점수, 출석·숙제, Book Test 영역 기록을 바탕으로 써요. Claude에는 이름 대신 학생번호를 보내고, 키는 이 컴퓨터의 브라우저에만 저장돼요. 저장을 눌러야 들어가요.</p></section>`;
+      <div class="lp-cmb"><button class="btn sm pri" type="button" id="lpCmSave">저장</button><span class="lab" id="lpCmMsg"></span></div>
+      <p class="lab" style="margin:6px 0 0">저장을 눌러야 들어가요.</p></section>`;
   }
   function cmWire(no) {
     const $$ = id => document.getElementById(id), ta = $$('lpCm'); if (!ta) return; const msg = t => { $$('lpCmMsg').textContent = t || ''; };
-    $$('lpCmKey').onclick = () => { const v = prompt('Claude API 키 (sk-ant-…). 이 브라우저에만 저장돼요. 비우면 지워요.', ''); if (v == null) return; store.set(CKEY, v.trim()); $$('lpCmKey').textContent = v.trim() ? 'API 키 바꾸기' : 'API 키 넣기'; msg(v.trim() ? '키를 저장했어요' : '키를 지웠어요'); };
-    $$('lpCmAi').onclick = async () => { if (ta.value.trim() && !confirm('지금 적힌 코멘트를 초안으로 바꿀까요?')) return; const b = $$('lpCmAi'); b.disabled = true; msg('초안을 쓰는 중…');
-      try { ta.value = await cmAsk(no); msg('초안이에요. 읽어 보고 고친 뒤 저장해 주세요.'); } catch (e) { msg(e.message || String(e)); } b.disabled = false; };
     $$('lpCmSave').onclick = async () => { const s = S.d.byId[no] || {}; try { await api('saveComment', { year: cmYear(), id: no, name: s['이름'], en: s['영어이름'], text: ta.value.trim(), who: who() }); S.d.comment[cmYear() + '|' + no] = ta.value.trim(); msg('저장했어요'); toast('담임 코멘트를 저장했어요'); } catch (e) { msg(e.message || String(e)); } };
   }
   function inject() {
@@ -9420,7 +9384,7 @@ const MFLP = (function () {
     try { const n = pendingTests().filter(p => p.rows.length).length; if (n && !M.toldT) { M.toldT = true; toast(`플래너에서 입력한 Book Test ${n}건이 「수업 기록」에서 확인을 기다려요`); } } catch (e) {}
     if (document.querySelector('#stuP.on')) inject();
   }
-  return { M, read, of, card, inject, view, writeStatus, refresh, scores, cmFacts, cmAsk, saveAdjust, putJson };
+  return { M, read, of, card, inject, view, writeStatus, refresh, scores, saveAdjust, putJson };
 })();
 
 // 화면과 메뉴에 연결
