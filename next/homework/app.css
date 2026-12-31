@@ -100,3 +100,7 @@ td.spc{padding:0!important;position:relative}.spi{position:absolute;inset:0;disp
 @media(prefers-reduced-motion:reduce){.flash{animation:none}#toast{transition:none}}
 @page{size:A4 landscape;margin:0}
 @media print{html,body{background:#fff}body>*:not(#paper){display:none!important}#paper{position:static;visibility:visible;height:auto;overflow:visible}.pg{box-shadow:none;zoom:1!important;margin:0;break-after:page;break-inside:avoid}#paper>div:last-child>.pg:last-child{break-after:auto}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+/* 제목표: 어원 Day, Unit, Chapter. 이름은 색 바탕, 번호는 테두리. 칸을 누르면 원래 글자가 보인다 */
+.ttw,.ttn{display:inline-block;box-sizing:border-box;font:700 8.8pt/3.8mm "IBM Plex Sans KR",sans-serif;height:4.3mm;border:.25mm solid var(--tc);white-space:nowrap;letter-spacing:0;vertical-align:top}.ttw *,.ttn *{color:inherit!important;background:none!important;text-decoration:none!important;font-size:inherit!important}.ttw.g,.ttn.g{--tc:#23793F}.ttw.n,.ttn.n{--tc:#0B5F9E}.ttw.e{--tc:#C9202B}
+.ttw{background:var(--tc);color:#fff;padding:0 1.5mm 0 1.9mm;border-radius:1mm 0 0 1mm}.ttn{color:var(--tc);background:#fff;padding:0 2mm 0 1.6mm;border-radius:0 1mm 1mm 0}.ttw.one{background:#fff;color:var(--tc);border-radius:1mm;padding:0 2mm}
+tr.r .cell>.wd{line-height:4.3mm;margin-bottom:.3mm}.ed .cell:focus>.wd{line-height:inherit}.ed .cell:focus :is(.ttw,.ttn){display:inline;font:inherit;border:0;padding:0;background:none;color:inherit}
