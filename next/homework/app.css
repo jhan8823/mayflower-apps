@@ -108,3 +108,5 @@ tr.r .cell>.wd{line-height:4.3mm;margin-bottom:.3mm}.ed .cell:focus>.wd{line-hei
 .tts{display:flex;gap:8px}.tts button{flex:1;min-width:0;background:#fff;border:1px solid #cfd9e2;border-radius:10px;padding:9px 6px 7px;font:inherit;font-size:13px;color:inherit;cursor:pointer}.tts button[aria-pressed=true]{border-color:var(--deep);box-shadow:0 0 0 1px var(--deep);font-weight:700}.tts button:disabled{opacity:.5;cursor:default}.ttp{display:block;white-space:nowrap;margin-bottom:6px;text-align:center;line-height:4.3mm}
 /* 행사 맥스는 소품이 있어 옆으로 조금 넓다 */
 .ev .hd{padding-right:23.5mm}.ev.two .hd{padding-right:20.5mm}
+/* 날마다 있는 □ 줄은 칸 맨 아래 같은 높이에 */
+tr.r td{height:1px}tr.r .cell.fxc{height:100%;box-sizing:border-box;display:flex;flex-direction:column}tr.r .cell.fxc>div{flex:none}tr.r .cell.fxc>.q.fx{margin-top:auto}tr.r .cell.fxc>div:has(+.fx){margin-bottom:2.1mm}.sat .sx:not(:focus)>.s-c{margin-top:auto!important}
