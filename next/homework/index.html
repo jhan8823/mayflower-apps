@@ -13,7 +13,7 @@
 <div id="gate" class="gate" hidden></div>
 <header>
   <div class="brand"><img src="logo.png" alt=""><div><h1>Cargo</h1><span>Always Be Connecting Dots</span></div></div>
-  <nav aria-label="화면"><button data-v="w" aria-pressed="true">숙제 쓰기</button><button data-v="r" aria-pressed="false">루틴</button><button data-v="p" aria-pressed="false">인쇄</button><button data-v="s" id="vS" aria-pressed="false" hidden>설정</button></nav>
+  <nav aria-label="화면"><button data-v="w" aria-pressed="true">숙제 쓰기</button><button data-v="r" aria-pressed="false">루틴</button><button data-v="p" aria-pressed="false">인쇄</button><button data-v="v" id="vView" aria-pressed="false" hidden>시트 보기</button><button data-v="s" id="vSet" aria-pressed="false" hidden>설정</button></nav>
   <span class="sp"></span><span id="sync" role="status"></span><button class="lnk" id="look" hidden></button><span id="me"></span>
 </header>
 <div id="demo" class="demo" hidden><b>연습 화면이에요.</b> 반, 선생님, 숙제는 모두 지어낸 것이고, 쓴 내용은 이 브라우저에만 남아요. 오른쪽 위에서 원장과 선생님을 바꿔 볼 수 있어요. <a href="guide.html" target="_blank" rel="noopener">쓰는 법</a> <button class="lnk" id="dr">처음으로</button></div>
@@ -24,6 +24,7 @@
     <div class="vh"><div class="wk" id="fwrap"><button class="bt" id="prev" aria-label="앞 2주">‹</button><select class="bt" id="fsel" aria-label="2주 고르기"></select><button class="bt" id="next" aria-label="다음 2주">›</button></div><div class="vr"><button class="tx" id="vall" hidden></button><select id="csel" aria-label="반 바로 고르기" hidden></select></div></div>
   </section>
   <section class="hero" id="hero" hidden></section>
+  <div class="asks" id="asks" role="region" aria-label="나에게 온 질문" hidden></div>
   <div class="starts" id="copy" hidden></div>
   <main>
     <aside class="pn">
@@ -50,6 +51,10 @@
   </main>
 </div>
 <div id="scrR" class="scr" hidden></div><div id="fbar" class="fbar" hidden></div><div id="scrP" class="scr" hidden></div><div id="scrS" class="scr" hidden></div>
+<div id="scrV" class="vw" hidden>
+  <aside class="vl"><section id="vQ" class="vq" hidden></section><input type="search" class="bt" id="vF" placeholder="반이나 선생님 찾기" aria-label="반이나 선생님 찾기"><div id="vL" class="vc"></div></aside>
+  <section id="vM" hidden><div class="vb"><div id="vH"></div><div id="vP"></div><div id="vA"><button class="prim" data-k="png">그림으로 받기</button><button class="pl" data-k="pdf">PDF로 받기</button><button class="pl" data-k="print">인쇄하기</button></div></div><p id="vN"></p><div id="vS"></div></section>
+</div>
 <div id="host" aria-hidden="true"></div><div id="paper" aria-hidden="true"></div>
 <div id="sug" class="sug" role="group" aria-label="이 칸에 넣을 숙제 제안" hidden></div><dialog id="dlg"></dialog><div id="toast" role="status"></div>
 <script type="module" src="app.js"></script>
